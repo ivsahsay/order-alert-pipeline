@@ -1,0 +1,18 @@
+# Starts a local RabbitMQ broker with the web management UI.
+#   AMQP (apps connect here):   localhost:5672
+#   Management UI (browser):    http://localhost:15672  (guest / guest)
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: order-pipeline-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
